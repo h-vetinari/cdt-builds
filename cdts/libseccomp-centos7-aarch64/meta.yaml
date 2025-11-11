@@ -1,0 +1,51 @@
+package:
+  name: libseccomp-conda-aarch64
+  version: 2.3.1
+
+source:
+  - url: https://vault.centos.org/altarch/7.9.2009/os/aarch64/Packages/libseccomp-2.3.1-4.el7.aarch64.rpm
+    sha256: c8bc5a534a4c42c233733201e153ed6bdbf16f83cb7bf80d146c7498e7845a07
+    no_hoist: true
+    folder: binary
+  # - url: https://vault.centos.org/altarch/7.9.2009/os/Source/SPackages/libseccomp-2.3.1-4.el7.src.rpm
+  #   no_hoist: true
+  #   folder: source
+
+build:
+  number: {{ cdt_build_number|int + 1000 }}
+  noarch: generic
+  binary_relocation: false
+  detect_binary_files_with_prefix: false
+  missing_dso_whitelist:
+    - '*'
+  # this skip is here because we need different package hashes per distro.
+  # we therefore list all possible values in CBC and skip those we don't want;
+  # use in a selector ensures that the `distro` variable shows up in the hash
+  skip: true  # [distro != "centos7"]
+
+requirements:
+  host:
+    - sysroot_linux-aarch64 2.17.*
+  run:
+    - sysroot_linux-aarch64 2.17.*
+
+test:
+  commands:
+    - echo "it installs!"
+
+about:
+  home: https://github.com/seccomp/libseccomp
+  license: LGPLv2
+  license_family: LGPL
+  license_file: libseccomp-license
+  summary: (CDT) Enhanced seccomp library
+  description: |
+    The libseccomp library provides an easy to use interface to the Linux Kernel's
+    syscall filtering mechanism, seccomp.  The libseccomp API allows an
+    application to specify which syscalls, and optionally which syscall arguments,
+    the application is allowed to execute, all of which are enforced by the Linux
+    Kernel.
+
+extra:
+  recipe-maintainers:
+    - conda-forge/help-cdts

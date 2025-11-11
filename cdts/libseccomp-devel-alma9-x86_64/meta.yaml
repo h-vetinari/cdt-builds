@@ -1,0 +1,55 @@
+package:
+  name: libseccomp-devel-conda-x86_64
+  version: 2.5.2
+
+source:
+  - url: https://repo.almalinux.org/almalinux/9.6/AppStream/x86_64/os/Packages/libseccomp-devel-2.5.2-2.el9.x86_64.rpm
+    sha256: ab724783da3e2afec2a552a67530fa4732a5942954f3427891a373013f0b559c
+    no_hoist: true
+    folder: binary
+  # - url: https://repo.almalinux.org/almalinux/9.6/AppStream/Source/Packages/libseccomp-2.5.2-2.el9.src.rpm
+  #   no_hoist: true
+  #   folder: source
+
+build:
+  number: {{ cdt_build_number|int + 1000 }}
+  noarch: generic
+  binary_relocation: false
+  detect_binary_files_with_prefix: false
+  missing_dso_whitelist:
+    - '*'
+  # this skip is here because we need different package hashes per distro.
+  # we therefore list all possible values in CBC and skip those we don't want;
+  # use in a selector ensures that the `distro` variable shows up in the hash
+  skip: true  # [distro != "alma9"]
+
+requirements:
+  build:
+    - libseccomp-conda-x86_64 ==2.5.2 *_{{ cdt_build_number|int + 1000 }}
+  host:
+    - libseccomp-conda-x86_64 ==2.5.2 *_{{ cdt_build_number|int + 1000 }}
+    - sysroot_linux-64 2.34.*
+  run:
+    - libseccomp-conda-x86_64 ==2.5.2 *_{{ cdt_build_number|int + 1000 }}
+    - sysroot_linux-64 2.34.*
+
+test:
+  commands:
+    - echo "it installs!"
+
+about:
+  home: https://github.com/seccomp/libseccomp
+  license: LGPLv2
+  license_family: LGPL
+  license_file: libseccomp-license
+  summary: (CDT) Development files used to build applications with libseccomp support
+  description: |
+    The libseccomp library provides an easy to use interface to the Linux Kernel's
+    syscall filtering mechanism, seccomp.  The libseccomp API allows an
+    application to specify which syscalls, and optionally which syscall arguments,
+    the application is allowed to execute, all of which are enforced by the Linux
+    Kernel.
+
+extra:
+  recipe-maintainers:
+    - conda-forge/help-cdts

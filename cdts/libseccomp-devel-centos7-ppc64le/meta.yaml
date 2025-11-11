@@ -1,0 +1,55 @@
+package:
+  name: libseccomp-devel-conda-ppc64le
+  version: 2.3.1
+
+source:
+  - url: https://vault.centos.org/altarch/7.9.2009/os/ppc64le/Packages/libseccomp-devel-2.3.1-4.el7.ppc64le.rpm
+    sha256: fd26050c9dbd325c50b4265ac172eafe94b81e2671fe2cf0180af034c6afee17
+    no_hoist: true
+    folder: binary
+  # - url: https://vault.centos.org/altarch/7.9.2009/os/Source/SPackages/libseccomp-2.3.1-4.el7.src.rpm
+  #   no_hoist: true
+  #   folder: source
+
+build:
+  number: {{ cdt_build_number|int + 1000 }}
+  noarch: generic
+  binary_relocation: false
+  detect_binary_files_with_prefix: false
+  missing_dso_whitelist:
+    - '*'
+  # this skip is here because we need different package hashes per distro.
+  # we therefore list all possible values in CBC and skip those we don't want;
+  # use in a selector ensures that the `distro` variable shows up in the hash
+  skip: true  # [distro != "centos7"]
+
+requirements:
+  build:
+    - libseccomp-conda-ppc64le ==2.3.1 *_{{ cdt_build_number|int + 1000 }}
+  host:
+    - libseccomp-conda-ppc64le ==2.3.1 *_{{ cdt_build_number|int + 1000 }}
+    - sysroot_linux-ppc64le 2.17.*
+  run:
+    - libseccomp-conda-ppc64le ==2.3.1 *_{{ cdt_build_number|int + 1000 }}
+    - sysroot_linux-ppc64le 2.17.*
+
+test:
+  commands:
+    - echo "it installs!"
+
+about:
+  home: https://github.com/seccomp/libseccomp
+  license: LGPLv2
+  license_family: LGPL
+  license_file: libseccomp-license
+  summary: (CDT) Development files used to build applications with libseccomp support
+  description: |
+    The libseccomp library provides an easy to use interface to the Linux Kernel's
+    syscall filtering mechanism, seccomp.  The libseccomp API allows an
+    application to specify which syscalls, and optionally which syscall arguments,
+    the application is allowed to execute, all of which are enforced by the Linux
+    Kernel.
+
+extra:
+  recipe-maintainers:
+    - conda-forge/help-cdts
